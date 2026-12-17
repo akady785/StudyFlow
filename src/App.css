@@ -1,6 +1,6 @@
 /* =========================================================
    StudyFlow — Plain CSS3 Stylesheet
-   Theme: Warm Off-White + Teal (Light) & Deep Forest/Charcoal + Emerald (Dark)
+   Theme: Cool Off-White + Royal Blue (Light) & Deep Midnight Navy + Sky Blue (Dark)
    Uses: CSS Variables, Flexbox, CSS Grid
    ========================================================= */
 
@@ -17,62 +17,62 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* 2. Theme Variables — Light Mode (Warm Off-White & Crisp Teal) */
+/* 2. Theme Variables — Light Mode (Clean Cool White & Navy Blue) */
 :root {
-  --bg-page: #f7f6f2;
-  --bg-card: #ffffff;
-  --bg-input: #f9faf8;
-  --bg-hover: #eef2ef;
+  --bg-page: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-input: #F1F5F9;
+  --bg-hover: #EEF2F7;
 
-  --text-primary: #14221e;
-  --text-secondary: #5a6b65;
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
 
-  --border-color: #dfe5e1;
+  --border-color: #E2E8F0;
 
-  --accent: #0d9488;
-  --accent-hover: #0f766e;
-  --accent-soft: #e6f7f5;
+  --accent: #2563EB;
+  --accent-hover: #1D4ED8;
+  --accent-soft: rgba(37, 99, 235, 0.12);
 
-  --success: #15803d;
-  --success-soft: #dcfce7;
+  --success: #059669;
+  --success-soft: #D1FAE5;
 
-  --warning: #b45309;
-  --warning-soft: #fef3c7;
+  --warning: #D97706;
+  --warning-soft: #FEF3C7;
 
-  --danger: #dc2626;
-  --danger-soft: #fee2e2;
+  --danger: #DC2626;
+  --danger-soft: #FEE2E2;
 
-  --shadow: 0 2px 10px rgba(20, 34, 30, 0.05);
+  --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
   --radius: 12px;
   --radius-sm: 8px;
 }
 
-/* 3. Theme Variables — Dark Mode (Deep Forest Charcoal & Emerald Green) */
+/* 3. Theme Variables — Dark Mode (Deep Midnight Blue) */
 .app[data-theme='dark'] {
-  --bg-page: #0c1412;
-  --bg-card: #131f1c;
-  --bg-input: #0e1815;
-  --bg-hover: #1c2d29;
+  --bg-page: #0B1120;
+  --bg-card: #111C33;
+  --bg-input: #0F172A;
+  --bg-hover: #1A2847;
 
-  --text-primary: #ecf5f1;
-  --text-secondary: #8fa69e;
+  --text-primary: #F8FAFC;
+  --text-secondary: #94A3B8;
 
-  --border-color: #233732;
+  --border-color: #1E293B;
 
-  --accent: #10b981;
-  --accent-hover: #059669;
-  --accent-soft: rgba(16, 185, 129, 0.15);
+  --accent: #3B82F6;
+  --accent-hover: #2563EB;
+  --accent-soft: rgba(59, 130, 246, 0.15);
 
-  --success: #34d399;
-  --success-soft: rgba(52, 211, 153, 0.15);
+  --success: #34D399;
+  --success-soft: rgba(52, 211, 153, 0.16);
 
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.15);
+  --warning: #FBBF24;
+  --warning-soft: rgba(251, 191, 36, 0.16);
 
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.15);
+  --danger: #F87171;
+  --danger-soft: rgba(248, 113, 113, 0.16);
 
-  --shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.42);
 }
 
 /* 4. Main App Wrapper & Container */
@@ -353,7 +353,7 @@ body {
   font-variant-numeric: tabular-nums;
   letter-spacing: 2px;
   margin: 6px 0;
-  color: var(--text-primary);
+  color: var(--accent);
 }
 
 .timer-status {
