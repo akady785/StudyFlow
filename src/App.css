@@ -1,9 +1,10 @@
 /* =========================================================
    StudyFlow — Plain CSS3 Stylesheet
-   Uses: CSS Variables (Light/Dark Mode), Flexbox, CSS Grid
+   Theme: Warm Off-White + Teal (Light) & Deep Forest/Charcoal + Emerald (Dark)
+   Uses: CSS Variables, Flexbox, CSS Grid
    ========================================================= */
 
-/* 1. CSS Reset & Base Box Sizing */
+/* 1. CSS Reset & Base Typography */
 * {
   margin: 0;
   padding: 0;
@@ -11,82 +12,87 @@
 }
 
 body {
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
-/* 2. Theme Variables — Light Mode (Default) */
+/* 2. Theme Variables — Light Mode (Warm Off-White & Crisp Teal) */
 :root {
-  --bg-page: #f4f6fb;
+  --bg-page: #f7f6f2;
   --bg-card: #ffffff;
-  --bg-input: #f8fafc;
-  --bg-hover: #f1f5f9;
+  --bg-input: #f9faf8;
+  --bg-hover: #eef2ef;
 
-  --text-primary: #1e293b;
-  --text-secondary: #64748b;
+  --text-primary: #14221e;
+  --text-secondary: #5a6b65;
 
-  --border-color: #e2e8f0;
+  --border-color: #dfe5e1;
 
-  --accent: #4f46e5;
-  --accent-hover: #4338ca;
-  --accent-soft: #eef2ff;
+  --accent: #0d9488;
+  --accent-hover: #0f766e;
+  --accent-soft: #e6f7f5;
 
-  --success: #16a34a;
+  --success: #15803d;
   --success-soft: #dcfce7;
 
-  --warning: #d97706;
+  --warning: #b45309;
   --warning-soft: #fef3c7;
 
   --danger: #dc2626;
   --danger-soft: #fee2e2;
 
-  --shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
-  --radius: 14px;
+  --shadow: 0 2px 10px rgba(20, 34, 30, 0.05);
+  --radius: 12px;
   --radius-sm: 8px;
 }
 
-/* 3. Theme Variables — Dark Mode */
+/* 3. Theme Variables — Dark Mode (Deep Forest Charcoal & Emerald Green) */
 .app[data-theme='dark'] {
-  --bg-page: #0f172a;
-  --bg-card: #1e293b;
-  --bg-input: #0f172a;
-  --bg-hover: #334155;
+  --bg-page: #0c1412;
+  --bg-card: #131f1c;
+  --bg-input: #0e1815;
+  --bg-hover: #1c2d29;
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
+  --text-primary: #ecf5f1;
+  --text-secondary: #8fa69e;
 
-  --border-color: #334155;
+  --border-color: #233732;
 
-  --accent: #818cf8;
-  --accent-hover: #6366f1;
-  --accent-soft: rgba(129, 140, 248, 0.16);
+  --accent: #10b981;
+  --accent-hover: #059669;
+  --accent-soft: rgba(16, 185, 129, 0.15);
 
-  --success: #4ade80;
-  --success-soft: rgba(74, 222, 128, 0.16);
+  --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.15);
 
   --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.16);
+  --warning-soft: rgba(251, 191, 36, 0.15);
 
   --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.16);
+  --danger-soft: rgba(248, 113, 113, 0.15);
 
-  --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.32);
 }
 
 /* 4. Main App Wrapper & Container */
 .app {
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background-color: var(--bg-page);
   color: var(--text-primary);
   transition: background-color 0.25s ease, color 0.25s ease;
-  padding-bottom: 48px;
 }
 
 .container {
-  max-width: 1100px;
+  width: 100%;
+  max-width: 1120px;
   margin: 0 auto;
-  padding: 24px 20px;
+  padding: 28px 20px 24px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
 }
 
 /* Reusable Card Component */
@@ -100,8 +106,9 @@ body {
 }
 
 .card-title {
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   font-weight: 700;
+  letter-spacing: -0.2px;
   margin-bottom: 16px;
   color: var(--text-primary);
 }
@@ -126,24 +133,25 @@ body {
 .header-logo {
   width: 44px;
   height: 44px;
-  border-radius: 12px;
+  border-radius: 10px;
   background-color: var(--accent);
   color: #ffffff;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.4rem;
-  font-weight: 700;
-}
-
-.header-title {
-  font-size: 1.6rem;
+  font-size: 1.25rem;
   font-weight: 800;
   letter-spacing: -0.5px;
 }
 
+.header-title {
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: -0.6px;
+}
+
 .header-subtitle {
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   color: var(--text-secondary);
 }
 
@@ -151,19 +159,20 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 10px 16px;
+  padding: 9px 16px;
   border-radius: 999px;
   border: 1px solid var(--border-color);
   background-color: var(--bg-card);
   color: var(--text-primary);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.15s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
 }
 
 .theme-toggle:hover {
   background-color: var(--bg-hover);
+  border-color: var(--accent);
   transform: translateY(-1px);
 }
 
@@ -188,16 +197,17 @@ body {
 }
 
 .stat-label {
-  font-size: 0.85rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
   color: var(--text-secondary);
   text-transform: uppercase;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.6px;
 }
 
 .stat-value {
   font-size: 2rem;
   font-weight: 800;
+  letter-spacing: -0.5px;
   color: var(--text-primary);
 }
 
@@ -225,7 +235,7 @@ body {
 
 .progress-track {
   width: 100%;
-  height: 12px;
+  height: 10px;
   background-color: var(--bg-hover);
   border-radius: 999px;
   overflow: hidden;
@@ -255,9 +265,9 @@ body {
 /* 8. Buttons */
 .btn {
   padding: 10px 16px;
-  border: none;
+  border: 1px solid transparent;
   border-radius: var(--radius-sm);
-  font-size: 0.92rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, opacity 0.2s ease, transform 0.1s ease;
@@ -279,10 +289,11 @@ body {
 .btn-secondary {
   background-color: var(--bg-hover);
   color: var(--text-primary);
+  border-color: var(--border-color);
 }
 
 .btn-secondary:hover {
-  opacity: 0.85;
+  opacity: 0.88;
 }
 
 .btn-danger {
@@ -294,33 +305,38 @@ body {
   opacity: 0.85;
 }
 
+.btn-sm {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+
 .btn-full {
   width: 100%;
 }
 
-/* 9. Pomodoro Timer */
+/* 9. Pomodoro Timer & Custom Duration Settings */
 .pomodoro-card {
   text-align: center;
 }
 
 .mode-tabs {
   display: flex;
-  gap: 8px;
+  gap: 6px;
   background-color: var(--bg-input);
   padding: 4px;
   border-radius: var(--radius-sm);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
   border: 1px solid var(--border-color);
 }
 
 .mode-tab {
   flex: 1;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border: none;
   border-radius: 6px;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -332,24 +348,62 @@ body {
 }
 
 .timer-display {
-  font-size: 3.6rem;
+  font-size: 3.5rem;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   letter-spacing: 2px;
-  margin: 8px 0;
+  margin: 6px 0;
   color: var(--text-primary);
 }
 
 .timer-status {
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   color: var(--text-secondary);
-  margin-bottom: 20px;
+  margin-bottom: 18px;
 }
 
 .timer-controls {
   display: flex;
   justify-content: center;
   gap: 10px;
+  margin-bottom: 18px;
+}
+
+.custom-timer-settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-color);
+  text-align: left;
+}
+
+.custom-time-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.custom-time-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-input);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.custom-time-input:focus {
+  border-color: var(--accent);
+}
+
+.custom-time-input:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
 
 /* 10. Task Form */
@@ -372,7 +426,7 @@ body {
 }
 
 .form-label {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
   color: var(--text-secondary);
 }
@@ -401,7 +455,7 @@ body {
   font-weight: 600;
 }
 
-/* 11. Task List, Search & Filters */
+/* 11. Task List, Search, Filters & Inline Edit */
 .task-list-header {
   display: flex;
   justify-content: space-between;
@@ -410,7 +464,7 @@ body {
 }
 
 .task-count-badge {
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 700;
   padding: 4px 10px;
   border-radius: 999px;
@@ -434,6 +488,7 @@ body {
   color: var(--text-primary);
   font-size: 0.92rem;
   outline: none;
+  transition: border-color 0.2s ease;
 }
 
 .search-input:focus {
@@ -452,10 +507,15 @@ body {
   border-radius: 999px;
   background-color: transparent;
   color: var(--text-secondary);
-  font-size: 0.85rem;
+  font-size: 0.84rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.2s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--accent);
+  color: var(--text-primary);
 }
 
 .filter-btn.active {
@@ -481,7 +541,7 @@ body {
   border: 1px solid var(--border-color);
   border-radius: var(--radius-sm);
   background-color: var(--bg-input);
-  transition: background-color 0.2s ease, opacity 0.2s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
 }
 
 .task-item:hover {
@@ -514,7 +574,7 @@ body {
 }
 
 .task-title {
-  font-size: 0.98rem;
+  font-size: 0.96rem;
   font-weight: 600;
   color: var(--text-primary);
   word-break: break-word;
@@ -533,7 +593,7 @@ body {
 }
 
 .subject-tag {
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
   padding: 2px 8px;
   border-radius: 6px;
@@ -542,11 +602,12 @@ body {
 }
 
 .priority-badge {
-  font-size: 0.75rem;
+  font-size: 0.73rem;
   font-weight: 700;
   padding: 2px 8px;
   border-radius: 6px;
   text-transform: uppercase;
+  letter-spacing: 0.3px;
 }
 
 .priority-high {
@@ -564,30 +625,84 @@ body {
   color: var(--success);
 }
 
+.task-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.edit-btn {
+  padding: 6px 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.edit-btn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 .delete-btn {
   padding: 6px 10px;
   border: none;
   border-radius: 6px;
   background-color: var(--danger-soft);
   color: var(--danger);
-  font-size: 0.82rem;
+  font-size: 0.8rem;
   font-weight: 600;
   cursor: pointer;
   transition: opacity 0.2s ease;
 }
 
 .delete-btn:hover {
-  opacity: 0.8;
+  opacity: 0.82;
+}
+
+/* Inline Edit Form inside Task Card */
+.task-edit-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.task-edit-row {
+  display: grid;
+  grid-template-columns: 1fr 130px;
+  gap: 10px;
+}
+
+.task-edit-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 
 .empty-state {
   text-align: center;
   padding: 36px 16px;
   color: var(--text-secondary);
-  font-size: 0.95rem;
+  font-size: 0.94rem;
 }
 
-/* 12. Responsive Design (Mobile & Tablet) */
+/* 12. Semantic Footer */
+.footer {
+  margin-top: 36px;
+  padding: 20px 0 8px;
+  border-top: 1px solid var(--border-color);
+  text-align: center;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+/* 13. Responsive Design (Mobile & Tablet) */
 @media (max-width: 860px) {
   .main-grid {
     grid-template-columns: 1fr;
@@ -600,5 +715,19 @@ body {
   .header {
     flex-direction: column;
     align-items: flex-start;
+  }
+
+  .task-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .task-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+
+  .task-edit-row {
+    grid-template-columns: 1fr;
   }
 }

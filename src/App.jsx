@@ -36,12 +36,12 @@ function App() {
     localStorage.setItem(THEME_STORAGE_KEY, darkMode ? 'dark' : 'light')
   }, [darkMode])
 
-  // Add a new task at the top of the list (immutable update)
+  // CREATE: Add a new task at the top of the list (immutable update)
   function handleAddTask(newTask) {
     setTasks((prevTasks) => [newTask, ...prevTasks])
   }
 
-  // Toggle a task's completed status by its id (immutable update)
+  // UPDATE (Status): Toggle a task's completed status by its id
   function handleToggleTask(taskId) {
     setTasks((prevTasks) =>
       prevTasks.map((task) =>
@@ -50,7 +50,16 @@ function App() {
     )
   }
 
-  // Delete a task by its id (immutable update)
+  // UPDATE (Details): Edit a task's title, subject, and priority by its id
+  function handleEditTask(taskId, updatedFields) {
+    setTasks((prevTasks) =>
+      prevTasks.map((task) =>
+        task.id === taskId ? { ...task, ...updatedFields } : task
+      )
+    )
+  }
+
+  // DELETE: Remove a task by its id (immutable update)
   function handleDeleteTask(taskId) {
     setTasks((prevTasks) => prevTasks.filter((task) => task.id !== taskId))
   }
@@ -76,9 +85,18 @@ function App() {
           <TaskList
             tasks={tasks}
             onToggleTask={handleToggleTask}
+            onEditTask={handleEditTask}
             onDeleteTask={handleDeleteTask}
           />
         </main>
+
+        {/* Semantic Footer with dynamic current year */}
+        <footer className="footer">
+          <p>
+            &copy; {new Date().getFullYear()} StudyFlow — Made by Ahmed Elkady.
+            All rights reserved.
+          </p>
+        </footer>
       </div>
     </div>
   )
