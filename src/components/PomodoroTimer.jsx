@@ -10,6 +10,8 @@ const MAX_MINUTES = 120
 function PomodoroTimer() {
   const [focusMinutes, setFocusMinutes] = useState(DEFAULT_FOCUS_MINUTES)
   const [breakMinutes, setBreakMinutes] = useState(DEFAULT_BREAK_MINUTES)
+  const [focusInput, setFocusInput] = useState(String(DEFAULT_FOCUS_MINUTES))
+  const [breakInput, setBreakInput] = useState(String(DEFAULT_BREAK_MINUTES))
   const [mode, setMode] = useState('focus') // 'focus' or 'break'
   const [secondsLeft, setSecondsLeft] = useState(DEFAULT_FOCUS_MINUTES * 60)
   const [isRunning, setIsRunning] = useState(false)
@@ -45,29 +47,97 @@ function PomodoroTimer() {
     setSecondsLeft(getModeSeconds(newMode))
   }
 
-  // Update custom Focus duration (clamped between 1 and 120 minutes)
+  // Allow empty input while typing/deleting; only update timer when value is 1–120
   function handleFocusMinutesChange(e) {
-    const parsed = Number(e.target.value)
+    const rawValue = e.target.value
+
+    if (rawValue === '') {
+      setFocusInput('')
+      return
+    }
+
+    const parsed = Number(rawValue)
     if (Number.isNaN(parsed)) return
 
-    const safeMinutes = Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, parsed))
-    setFocusMinutes(safeMinutes)
+    // Cap values above 120 immediately
+    if (parsed > MAX_MINUTES) {
+      setFocusInput(String(MAX_MINUTES))
+      setFocusMinutes(MAX_MINUTES)
+      if (!isRunning && mode === 'focus') {
+        setSecondsLeft(MAX_MINUTES * 60)
+      }
+      return
+    }
 
-    // If paused/reset and currently in Focus mode, update the clock immediately
+    setFocusInput(rawValue)
+
+    if (parsed >= MIN_MINUTES) {
+      setFocusMinutes(parsed)
+      if (!isRunning && mode === 'focus') {
+        setSecondsLeft(parsed * 60)
+      }
+    }
+  }
+
+  // Clamp Focus input when the user leaves the field
+  function handleFocusMinutesBlur() {
+    const parsed = Number(focusInput)
+    const safeMinutes =
+      focusInput === '' || Number.isNaN(parsed)
+        ? focusMinutes
+        : Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, parsed))
+
+    setFocusMinutes(safeMinutes)
+    setFocusInput(String(safeMinutes))
+
     if (!isRunning && mode === 'focus') {
       setSecondsLeft(safeMinutes * 60)
     }
   }
 
-  // Update custom Break duration (clamped between 1 and 120 minutes)
+  // Allow empty input while typing/deleting; only update timer when value is 1–120
   function handleBreakMinutesChange(e) {
-    const parsed = Number(e.target.value)
+    const rawValue = e.target.value
+
+    if (rawValue === '') {
+      setBreakInput('')
+      return
+    }
+
+    const parsed = Number(rawValue)
     if (Number.isNaN(parsed)) return
 
-    const safeMinutes = Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, parsed))
-    setBreakMinutes(safeMinutes)
+    // Cap values above 120 immediately
+    if (parsed > MAX_MINUTES) {
+      setBreakInput(String(MAX_MINUTES))
+      setBreakMinutes(MAX_MINUTES)
+      if (!isRunning && mode === 'break') {
+        setSecondsLeft(MAX_MINUTES * 60)
+      }
+      return
+    }
 
-    // If paused/reset and currently in Break mode, update the clock immediately
+    setBreakInput(rawValue)
+
+    if (parsed >= MIN_MINUTES) {
+      setBreakMinutes(parsed)
+      if (!isRunning && mode === 'break') {
+        setSecondsLeft(parsed * 60)
+      }
+    }
+  }
+
+  // Clamp Break input when the user leaves the field
+  function handleBreakMinutesBlur() {
+    const parsed = Number(breakInput)
+    const safeMinutes =
+      breakInput === '' || Number.isNaN(parsed)
+        ? breakMinutes
+        : Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, parsed))
+
+    setBreakMinutes(safeMinutes)
+    setBreakInput(String(safeMinutes))
+
     if (!isRunning && mode === 'break') {
       setSecondsLeft(safeMinutes * 60)
     }
@@ -178,8 +248,9 @@ function PomodoroTimer() {
             min={MIN_MINUTES}
             max={MAX_MINUTES}
             className="custom-time-input"
-            value={focusMinutes}
+            value={focusInput}
             onChange={handleFocusMinutesChange}
+            onBlur={handleFocusMinutesBlur}
             disabled={isRunning}
           />
         </div>
@@ -194,8 +265,9 @@ function PomodoroTimer() {
             min={MIN_MINUTES}
             max={MAX_MINUTES}
             className="custom-time-input"
-            value={breakMinutes}
+            value={breakInput}
             onChange={handleBreakMinutesChange}
+            onBlur={handleBreakMinutesBlur}
             disabled={isRunning}
           />
         </div>
