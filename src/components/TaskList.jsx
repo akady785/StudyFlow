@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 
 // TaskList component: displays tasks with search, filter, toggle done, inline edit, and delete
 // Receives `tasks`, `onToggleTask`, `onEditTask`, and `onDeleteTask` as props from App.jsx
@@ -200,7 +201,12 @@ function TaskList({ tasks, onToggleTask, onEditTask, onDeleteTask }) {
                       />
 
                       <div className="task-info">
-                        <span className="task-title">{task.title}</span>
+                        <Link
+                          to={`/tasks/${task.id}`}
+                          className="task-title task-title-link"
+                        >
+                          {task.title}
+                        </Link>
                         <div className="task-meta">
                           <span className="subject-tag">{task.subject}</span>
                           <span

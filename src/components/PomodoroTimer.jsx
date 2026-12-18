@@ -1,10 +1,16 @@
 import { useState, useEffect } from 'react'
+import { Link } from 'react-router-dom'
 
-// Default durations (in minutes)
-const DEFAULT_FOCUS_MINUTES = 50
-const DEFAULT_BREAK_MINUTES = 10
+// Safe bounds for custom timer minutes
 const MIN_MINUTES = 1
 const MAX_MINUTES = 120
+
+// Quick presets shown in the full Focus Room view
+const TIMER_PRESETS = [
+  { label: '50 / 10', focus: 50, breakTime: 10 },
+  { label: '25 / 5', focus: 25, breakTime: 5 },
+  { label: '90 / 20', focus: 90, breakTime: 20 },
+]
 
 // Helper: normalize a raw input string into a valid integer between 1 and 120
 // If left empty or invalid, falls back to the previous valid minutes
@@ -17,18 +23,44 @@ function normalizeMinutes(rawInput, fallbackMinutes) {
   return Math.max(MIN_MINUTES, Math.min(MAX_MINUTES, parsed))
 }
 
-// PomodoroTimer component: customizable Focus (default 50m) / Break (default 10m) timer
-function PomodoroTimer() {
-  const [focusMinutes, setFocusMinutes] = useState(DEFAULT_FOCUS_MINUTES)
-  const [breakMinutes, setBreakMinutes] = useState(DEFAULT_BREAK_MINUTES)
+// PomodoroTimer component: supports both 'compact' (Dashboard) and 'full' (Focus Room) variants
+function PomodoroTimer({
+  defaultFocusMinutes = 50,
+  defaultBreakMinutes = 10,
+  variant = 'compact',
+  tasks = [],
+  initialTaskId = '',
+  onCompleteSession,
+}) {
+  const [focusMinutes, setFocusMinutes] = useState(defaultFocusMinutes)
+  const [breakMinutes, setBreakMinutes] = useState(defaultBreakMinutes)
 
   // Separate string states for the inputs so users can freely clear/type digits
-  const [focusInput, setFocusInput] = useState(String(DEFAULT_FOCUS_MINUTES))
-  const [breakInput, setBreakInput] = useState(String(DEFAULT_BREAK_MINUTES))
+  const [focusInput, setFocusInput] = useState(String(defaultFocusMinutes))
+  const [breakInput, setBreakInput] = useState(String(defaultBreakMinutes))
 
   const [mode, setMode] = useState('focus') // 'focus' or 'break'
-  const [secondsLeft, setSecondsLeft] = useState(DEFAULT_FOCUS_MINUTES * 60)
+  const [secondsLeft, setSecondsLeft] = useState(defaultFocusMinutes * 60)
   const [isRunning, setIsRunning] = useState(false)
+
+  // Selected task ID when linking a focus session in Focus Room mode
+  const [selectedTaskId, setSelectedTaskId] = useState(
+    initialTaskId ? String(initialTaskId) : ''
+  )
+
+  // Sync only when the user updates default preferences in Settings
+  useEffect(() => {
+    setFocusMinutes(defaultFocusMinutes)
+    setBreakMinutes(defaultBreakMinutes)
+    setFocusInput(String(defaultFocusMinutes))
+    setBreakInput(String(defaultBreakMinutes))
+    setIsRunning(false)
+    setSecondsLeft(
+      (mode === 'focus' ? defaultFocusMinutes : defaultBreakMinutes) * 60
+    )
+    // Intentionally depends only on settings defaults, never on typing states
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [defaultFocusMinutes, defaultBreakMinutes])
 
   // Helper to get the full duration (in seconds) for a given mode
   function getModeSeconds(
@@ -51,18 +83,40 @@ function PomodoroTimer() {
     return () => clearInterval(intervalId)
   }, [isRunning])
 
-  // Automatically stop the timer when it reaches 00:00
+  // Automatically stop when timer hits 00:00 and log completed Focus sessions
   useEffect(() => {
     if (secondsLeft === 0 && isRunning) {
       setIsRunning(false)
+
+      if (mode === 'focus' && typeof onCompleteSession === 'function') {
+        const linkedTask = tasks.find(
+          (task) => String(task.id) === String(selectedTaskId)
+        )
+        onCompleteSession({
+          id: Date.now(),
+          duration: focusMinutes,
+          taskTitle: linkedTask ? linkedTask.title : 'General Focus Session',
+          completedAt: new Date().toISOString(),
+        })
+      }
     }
-  }, [secondsLeft, isRunning])
+  }, [secondsLeft, isRunning, mode, focusMinutes, tasks, selectedTaskId, onCompleteSession])
 
   // Switch between Focus and Break modes
   function handleModeChange(newMode) {
     setMode(newMode)
     setIsRunning(false)
     setSecondsLeft(getModeSeconds(newMode))
+  }
+
+  // Apply a quick preset (e.g., 50/10, 25/5, 90/20)
+  function handlePresetClick(presetFocus, presetBreak) {
+    setIsRunning(false)
+    setFocusMinutes(presetFocus)
+    setBreakMinutes(presetBreak)
+    setFocusInput(String(presetFocus))
+    setBreakInput(String(presetBreak))
+    setSecondsLeft((mode === 'focus' ? presetFocus : presetBreak) * 60)
   }
 
   // Focus input onChange: allow '' and '0' while typing; cap > 120; never snap < 1 to '1'
@@ -195,6 +249,9 @@ function PomodoroTimer() {
     setSecondsLeft(getModeSeconds(mode, validFocus, validBreak))
   }
 
+  // Active (not yet completed) tasks for the Focus Room task selector
+  const activeTasks = tasks.filter((task) => !task.completed)
+
   // Format seconds into MM:SS (e.g., 50:00, 09:45)
   const minutes = String(Math.floor(secondsLeft / 60)).padStart(2, '0')
   const seconds = String(secondsLeft % 60).padStart(2, '0')
@@ -211,9 +268,44 @@ function PomodoroTimer() {
       mode === 'focus' ? 'Stay focused on your task...' : 'Relax and recharge...'
   }
 
+  const isFull = variant === 'full'
+
   return (
-    <section className="card pomodoro-card" aria-label="Pomodoro Timer">
-      <h2 className="card-title">Pomodoro Timer</h2>
+    <section
+      className={`card pomodoro-card ${isFull ? 'pomodoro-full' : ''}`}
+      aria-label="Pomodoro Timer"
+    >
+      <div className="pomodoro-header">
+        <h2 className="card-title" style={{ marginBottom: 0 }}>
+          {isFull ? 'Deep Focus Timer' : 'Pomodoro Timer'}
+        </h2>
+        {!isFull && (
+          <Link to="/timer" className="focus-room-link">
+            Open Focus Room &rarr;
+          </Link>
+        )}
+      </div>
+
+      {/* Quick Presets (shown in Focus Room) */}
+      {isFull && (
+        <div className="preset-row" aria-label="Timer presets">
+          {TIMER_PRESETS.map((preset) => {
+            const isActivePreset =
+              focusMinutes === preset.focus && breakMinutes === preset.breakTime
+            return (
+              <button
+                key={preset.label}
+                type="button"
+                className={`preset-btn ${isActivePreset ? 'active' : ''}`}
+                onClick={() => handlePresetClick(preset.focus, preset.breakTime)}
+                disabled={isRunning}
+              >
+                {preset.label}
+              </button>
+            )
+          })}
+        </div>
+      )}
 
       {/* Mode Switcher: Focus vs Break */}
       <div className="mode-tabs">
@@ -234,11 +326,34 @@ function PomodoroTimer() {
       </div>
 
       {/* Countdown Clock */}
-      <div className="timer-display">
+      <div className={`timer-display ${isFull ? 'timer-display-lg' : ''}`}>
         {minutes}:{seconds}
       </div>
 
       <p className="timer-status">{statusText}</p>
+
+      {/* Link to an Active Task (Focus Room only) */}
+      {isFull && (
+        <div className="focus-task-picker">
+          <label className="form-label" htmlFor="focus-task-select">
+            Link this focus session to an active task
+          </label>
+          <select
+            id="focus-task-select"
+            className="form-select"
+            value={selectedTaskId}
+            onChange={(e) => setSelectedTaskId(e.target.value)}
+            disabled={isRunning}
+          >
+            <option value="">General Focus Session (No specific task)</option>
+            {activeTasks.map((task) => (
+              <option key={task.id} value={String(task.id)}>
+                {task.title} ({task.subject})
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
 
       {/* Start, Pause, Reset Controls */}
       <div className="timer-controls">
@@ -272,11 +387,11 @@ function PomodoroTimer() {
       {/* Custom Timer Duration Inputs (type="text" + inputMode="numeric" avoids browser type="number" quirks) */}
       <div className="custom-timer-settings">
         <div className="custom-time-field">
-          <label className="form-label" htmlFor="custom-focus-min">
+          <label className="form-label" htmlFor={`custom-focus-min-${variant}`}>
             Focus (min)
           </label>
           <input
-            id="custom-focus-min"
+            id={`custom-focus-min-${variant}`}
             type="text"
             inputMode="numeric"
             className="custom-time-input"
@@ -288,11 +403,11 @@ function PomodoroTimer() {
         </div>
 
         <div className="custom-time-field">
-          <label className="form-label" htmlFor="custom-break-min">
+          <label className="form-label" htmlFor={`custom-break-min-${variant}`}>
             Break (min)
           </label>
           <input
-            id="custom-break-min"
+            id={`custom-break-min-${variant}`}
             type="text"
             inputMode="numeric"
             className="custom-time-input"
